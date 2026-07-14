@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendly - Gestion des Absences</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --ink: #182033;
+    --muted: #6d7688;
+    --line: #dde4ef;
+    --blue: #2563eb;
+    --green: #16a34a;
+    --orange: #f59e0b;
+    --red: #dc2626;
+    --purple: #7c3aed;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  button, input, select {
+    font: inherit;
+  }
+
+  .app {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+  }
+
+  aside {
+    background: #0f172a;
+    color: white;
+    padding: 26px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 19px;
+    margin-bottom: 34px;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: grid;
+    place-items: center;
+  }
+
+  .side-label {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 22px 10px 8px;
+  }
+
+  .nav-item {
+    border: 0;
+    width: 100%;
+    border-radius: 10px;
+    padding: 11px 12px;
+    color: #cbd5e1;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+
+  .nav-item.active,
+  .nav-item:hover {
+    background: rgba(37, 99, 235, 0.18);
+    color: white;
+  }
+
+  .teacher-card {
+    margin-top: auto;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .teacher-card strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .teacher-card span {
+    color: #94a3b8;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 28px;
+    overflow: auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.05;
+    letter-spacing: 0;
+    max-width: 720px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 640px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    min-height: 42px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn.primary {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .field {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    width: 100%;
+    min-height: 44px;
+    outline: none;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .stat span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .stat strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .panel-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .panel-title {
+    font-weight: 800;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #eff6ff;
+    color: var(--blue);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  th {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: #f8fafc;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .student {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .student small {
+    display: block;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .status {
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .present { background: var(--green); }
+  .absent { background: var(--red); }
+  .late { background: var(--orange); }
+
+  .phone {
+    background: #111827;
+    border-radius: 34px;
+    padding: 12px;
+    box-shadow: 0 24px 60px rgba(15,23,42,0.22);
+  }
+
+  .phone-screen {
+    min-height: 560px;
+    border-radius: 26px;
+    background: #f8fafc;
+    overflow: hidden;
+  }
+
+  .phone-top {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white;
+    padding: 26px 20px;
+  }
+
+  .phone-top span {
+    color: rgba(255,255,255,0.76);
+    font-size: 13px;
+  }
+
+  .phone-top h2 {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+
+  .phone-body {
+    padding: 18px;
+  }
+
+  .scan-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .scan-line {
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    margin-top: 10px;
+  }
+
+  .scan-line.active {
+    background: var(--blue);
+    width: 78%;
+  }
+
+  .mini-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mini-student {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #0f172a;
+    color: white;
+    padding: 13px 16px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(15,23,42,0.24);
+    transform: translateY(90px);
+    opacity: 0;
+    transition: 0.25s ease;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  @media (max-width: 1050px) {
+    .app { grid-template-columns: 1fr; }
+    aside { display: none; }
+    .toolbar, .layout { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 650px) {
+    main { padding: 18px; }
+    header { display: block; }
+    .actions { justify-content: stretch; margin-top: 16px; }
+    .btn { width: 100%; }
+    .stats { grid-template-columns: 1fr; }
+    table { min-width: 720px; }
+    .panel { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><span class="logo-mark">A</span> Attendly</div>
+    <div class="side-label">Classe</div>
+    <button class="nav-item active" onclick="switchClass(this, 'terminale')">Terminale SI</button>
+    <button class="nav-item" onclick="switchClass(this, 'licence')">Licence 2 Info</button>
+    <button class="nav-item" onclick="switchClass(this, 'tdb')">Groupe TD B</button>
+    <div class="side-label">Outils</div>
+    <button class="nav-item" onclick="showRollCall(this)">Feuille d'appel</button>
+    <button class="nav-item" onclick="showReport(this)">Rapports</button>
+    <button class="nav-item" onclick="exportAttendance()">Export Excel</button>
+    <div class="teacher-card">
+      <strong>Compte enseignant</strong>
+      <span>Gestion rapide des présences et absences.</span>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="classTitle">Application de gestion des absences étudiants</h1>
+        <p class="subtitle" id="classSubtitle">Démo inspirée d'une application mobile utilisée par un professeur: appel, statuts, recherche et résumé automatique.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="resetStatuses()">Réinitialiser</button>
+        <button class="btn primary" onclick="exportAttendance()">Exporter</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input class="field" id="search" placeholder="Rechercher un étudiant..." oninput="renderStudents()">
+      <select class="field" id="group" onchange="renderStudents()">
+        <option value="all">Tous les groupes</option>
+        <option value="G1">Groupe G1</option>
+        <option value="G2">Groupe G2</option>
+      </select>
+      <select class="field" id="course" onchange="showToast('Séance changée')">
+        <option>Algorithmique - 08:30</option>
+        <option>Base de données - 10:00</option>
+        <option>Programmation web - 13:00</option>
+      </select>
+      <button class="btn primary" onclick="markAllPresent()">Tout présent</button>
+    </div>
+
+    <section class="stats">
+      <div class="stat"><span>Présents</span><strong id="presentCount">0</strong></div>
+      <div class="stat"><span>Absents</span><strong id="absentCount">0</strong></div>
+      <div class="stat"><span>Retards</span><strong id="lateCount">0</strong></div>
+      <div class="stat"><span>Taux présence</span><strong id="rate">0%</strong></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Feuille d'appel</div>
+            <span class="badge" id="visibleCount">0 étudiants</span>
+          </div>
+          <span class="badge">Aujourd'hui</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Étudiant</th><th>Groupe</th><th>Matricule</th><th>Statut</th></tr>
+          </thead>
+          <tbody id="studentsTable"></tbody>
+        </table>
+      </section>
+
+      <section class="phone">
+        <div class="phone-screen">
+          <div class="phone-top">
+            <span>Vue mobile professeur</span>
+            <h2>Appel rapide</h2>
+          </div>
+          <div class="phone-body">
+            <div class="scan-card">
+              <strong>Progression de l'appel</strong>
+              <div class="scan-line active" id="progressLine"></div>
+              <div class="scan-line"></div>
+            </div>
+            <div class="mini-list" id="phoneList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const classData = {
+  terminale: {
+    title: "Terminale SI - Feuille d'appel",
+    subtitle: "Séance du jour: appel rapide, statuts, filtre par groupe et export CSV.",
+    students: [
+      { id: 1, name: "Amine Rahmani", group: "G1", code: "INF-2401", status: "present", color: "#2563eb" },
+      { id: 2, name: "Lina Haddad", group: "G1", code: "INF-2402", status: "late", color: "#7c3aed" },
+      { id: 3, name: "Yanis Benali", group: "G2", code: "INF-2403", status: "absent", color: "#dc2626" },
+      { id: 4, name: "Meriem Saidi", group: "G2", code: "INF-2404", status: "present", color: "#16a34a" },
+      { id: 5, name: "Sofiane Kaci", group: "G1", code: "INF-2405", status: "present", color: "#f59e0b" },
+      { id: 6, name: "Nour Belkacem", group: "G2", code: "INF-2406", status: "present", color: "#0f766e" }
+    ]
+  },
+  licence: {
+    title: "Licence 2 Info - Feuille d'appel",
+    subtitle: "Vue licence: gestion des présences pour un groupe universitaire.",
+    students: [
+      { id: 11, name: "Sara Mansouri", group: "G1", code: "L2-1001", status: "present", color: "#7c3aed" },
+      { id: 12, name: "Karim Touati", group: "G2", code: "L2-1002", status: "present", color: "#0f766e" },
+      { id: 13, name: "Rania Khelifi", group: "G1", code: "L2-1003", status: "absent", color: "#dc2626" },
+      { id: 14, name: "Mehdi Larbi", group: "G2", code: "L2-1004", status: "late", color: "#f59e0b" }
+    ]
+  },
+  tdb: {
+    title: "Groupe TD B - Feuille d'appel",
+    subtitle: "Vue TD: petite classe, appel rapide et rapport instantané.",
+    students: [
+      { id: 21, name: "Amina Cherif", group: "G1", code: "TD-B01", status: "present", color: "#16a34a" },
+      { id: 22, name: "Walid Sadi", group: "G1", code: "TD-B02", status: "absent", color: "#dc2626" },
+      { id: 23, name: "Nesrine Hadj", group: "G2", code: "TD-B03", status: "present", color: "#2563eb" },
+      { id: 24, name: "Ilyes Bensaid", group: "G2", code: "TD-B04", status: "present", color: "#0f766e" }
+    ]
+  }
+};
+
+let currentClass = "terminale";
+let students = cloneStudents(currentClass);
+
+const labels = { present: "Présent", absent: "Absent", late: "Retard" };
+const next = { present: "absent", absent: "late", late: "present" };
+
+function cloneStudents(key) {
+  return classData[key].students.map(student => ({ ...student }));
+}
+
+function setActiveNav(btn) {
+  if (!btn) return;
+  btn.parentElement.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function switchClass(btn, key) {
+  currentClass = key;
+  students = cloneStudents(key);
+  document.getElementById("classTitle").textContent = classData[key].title;
+  document.getElementById("classSubtitle").textContent = classData[key].subtitle;
+  document.getElementById("search").value = "";
+  document.getElementById("group").value = "all";
+  setActiveNav(btn);
+  renderStudents();
+  showToast(`${classData[key].title} chargée`);
+}
+
+function filteredStudents() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const group = document.getElementById("group").value;
+  return students.filter(student => {
+    const matchText = student.name.toLowerCase().includes(query) || student.code.toLowerCase().includes(query);
+    const matchGroup = group === "all" || student.group === group;
+    return matchText && matchGroup;
+  });
+}
+
+function renderStudents() {
+  const list = filteredStudents();
+  document.getElementById("visibleCount").textContent = `${list.length} étudiants`;
+  document.getElementById("studentsTable").innerHTML = list.map(student => `
+    <tr>
+      <td>
+        <div class="student">
+          <div class="avatar" style="background:${student.color}">${student.name[0]}</div>
+          <div><strong>${student.name}</strong><small>${student.code}</small></div>
+        </div>
+      </td>
+      <td>${student.group}</td>
+      <td>${student.code}</td>
+      <td><button class="status ${student.status}" onclick="toggleStatus(${student.id})">${labels[student.status]}</button></td>
+    </tr>
+  `).join("");
+  renderStats();
+  renderPhone();
+}
+
+function renderStats() {
+  const present = students.filter(student => student.status === "present").length;
+  const absent = students.filter(student => student.status === "absent").length;
+  const late = students.filter(student => student.status === "late").length;
+  const rate = Math.round((present / students.length) * 100);
+  document.getElementById("presentCount").textContent = present;
+  document.getElementById("absentCount").textContent = absent;
+  document.getElementById("lateCount").textContent = late;
+  document.getElementById("rate").textContent = `${rate}%`;
+  document.getElementById("progressLine").style.width = `${rate}%`;
+}
+
+function renderPhone() {
+  document.getElementById("phoneList").innerHTML = students.slice(0, 4).map(student => `
+    <div class="mini-student">
+      <span>${student.name.split(" ")[0]}</span>
+      <span class="status ${student.status}">${labels[student.status]}</span>
+    </div>
+  `).join("");
+}
+
+function toggleStatus(id) {
+  students = students.map(student => student.id === id ? { ...student, status: next[student.status] } : student);
+  renderStudents();
+}
+
+function markAllPresent() {
+  students = students.map(student => ({ ...student, status: "present" }));
+  renderStudents();
+  showToast("Tous les étudiants sont marqués présents");
+}
+
+function resetStatuses() {
+  students = cloneStudents(currentClass);
+  renderStudents();
+  showToast("Feuille d'appel réinitialisée");
+}
+
+function showRollCall(btn) {
+  setActiveNav(btn);
+  renderStudents();
+  document.querySelector(".panel").scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast("Feuille d'appel affichée");
+}
+
+function showReport(btn) {
+  setActiveNav(btn);
+  const present = students.filter(student => student.status === "present").length;
+  const absent = students.filter(student => student.status === "absent").length;
+  const late = students.filter(student => student.status === "late").length;
+  const rate = Math.round((present / students.length) * 100);
+  document.getElementById("phoneList").innerHTML = `
+    <div class="mini-student"><span>Présents</span><span class="status present">${present}</span></div>
+    <div class="mini-student"><span>Absents</span><span class="status absent">${absent}</span></div>
+    <div class="mini-student"><span>Retards</span><span class="status late">${late}</span></div>
+    <div class="mini-student"><span>Taux</span><span class="status present">${rate}%</span></div>
+  `;
+  showToast("Rapport de présence généré");
+}
+
+function exportAttendance() {
+  const course = document.getElementById("course").value;
+  const rows = [
+    ["Classe", classData[currentClass].title],
+    ["Séance", course],
+    [],
+    ["Nom", "Groupe", "Matricule", "Statut"],
+    ...students.map(student => [student.name, student.group, student.code, labels[student.status]])
+  ];
+  const csv = rows.map(row => row.map(value => `"${String(value || "").replace(/"/g, '""')}"`).join(";")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `absences-${currentClass}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
+  showToast("Export CSV généré");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2300);
+}
+
+renderStudents();
+</script>
+</body>
+</html>

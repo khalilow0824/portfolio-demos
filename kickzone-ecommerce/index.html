@@ -1,0 +1,567 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KickZone — Sneakers Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f9f7f4;
+    --black: #111;
+    --white: #fff;
+    --accent: #ff3c00;
+    --accent2: #0047ff;
+    --gray: #888;
+    --light: #f0ede8;
+    --border: #e5e2dd;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 2px;
+    color: var(--black); text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .cart-btn {
+    position: relative; background: var(--black);
+    color: var(--white); border: none;
+    padding: 10px 20px; border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.2s;
+  }
+  .cart-btn:hover { background: var(--accent); }
+  .cart-count {
+    background: var(--accent); color: white;
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: 11px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 85vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 60px;
+    background: var(--black);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: 'KICK';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px; color: rgba(255,255,255,0.03);
+    position: absolute; bottom: -40px; left: -20px;
+    pointer-events: none; line-height: 1;
+  }
+  .hero-tag {
+    font-size: 12px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(70px, 10vw, 120px);
+    line-height: 0.9; color: var(--white);
+    letter-spacing: 1px;
+  }
+  .hero-title span { color: var(--accent); display: block; }
+  .hero-desc {
+    color: rgba(255,255,255,0.5); font-size: 15px;
+    line-height: 1.7; margin: 30px 0 40px; max-width: 380px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--accent); color: white;
+    padding: 16px 36px; border-radius: 8px;
+    font-weight: 700; font-size: 15px;
+    text-decoration: none; text-transform: uppercase;
+    letter-spacing: 0.5px; width: fit-content;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,60,0,0.4); }
+  .hero-right {
+    background: linear-gradient(135deg, #f0ede8 0%, #e8e0d4 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 200px;
+    position: relative; overflow: hidden;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent);
+  }
+
+  /* FILTERS */
+  .filters {
+    padding: 40px 60px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+  }
+  .filters-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 1px;
+  }
+  .filter-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .search-field {
+    min-height: 38px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-width: 230px;
+    outline: none;
+  }
+  .search-field:focus { border-color: var(--black); }
+  .pill {
+    padding: 8px 20px; border: 2px solid var(--border);
+    background: none; border-radius: 100px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; color: var(--gray);
+  }
+  .pill:hover, .pill.active {
+    background: var(--black); color: white; border-color: var(--black);
+  }
+
+  /* PRODUCTS */
+  #produits { padding: 20px 60px 80px; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    border-color: var(--black);
+  }
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative;
+    background: var(--light);
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--accent); color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .product-body { padding: 20px; }
+  .product-brand { font-size: 11px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .product-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .product-cat { font-size: 12px; color: var(--gray); margin-bottom: 16px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-size: 20px; font-weight: 700; }
+  .add-btn {
+    background: var(--black); color: white;
+    border: none; width: 36px; height: 36px; border-radius: 8px;
+    font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { background: var(--accent); transform: scale(1.1); }
+
+  /* CART MODAL */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-panel {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: 420px; background: var(--white);
+    z-index: 201; padding: 0;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    display: flex; flex-direction: column;
+  }
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 28px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; }
+  .close-cart {
+    background: var(--light); border: none;
+    width: 36px; height: 36px; border-radius: 8px;
+    font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-empty {
+    text-align: center; color: var(--gray);
+    padding: 60px 20px;
+  }
+  .cart-empty-icon { font-size: 60px; margin-bottom: 16px; }
+
+  .cart-item {
+    display: flex; gap: 16px; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity:0; transform:translateX(20px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+  .cart-item-img {
+    width: 70px; height: 70px; border-radius: 10px;
+    background: var(--light); display: flex; align-items: center; justify-content: center;
+    font-size: 32px; flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .cart-item-price { color: var(--accent); font-weight: 700; font-size: 16px; }
+  .cart-item-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 6px;
+    border: 1px solid var(--border); background: none;
+    font-size: 16px; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: var(--black); color: white; border-color: var(--black); }
+  .qty { font-weight: 600; font-size: 15px; min-width: 24px; text-align: center; }
+  .remove-btn {
+    margin-left: auto; background: none; border: none;
+    color: var(--gray); cursor: pointer; font-size: 18px;
+    transition: color 0.2s;
+  }
+  .remove-btn:hover { color: var(--accent); }
+
+  .cart-footer {
+    padding: 24px; border-top: 1px solid var(--border);
+  }
+  .cart-total-row {
+    display: flex; justify-content: space-between;
+    font-size: 18px; font-weight: 700; margin-bottom: 20px;
+  }
+  .cart-total-price { color: var(--accent); font-size: 24px; }
+  .checkout-btn {
+    width: 100%; background: var(--black); color: white;
+    border: none; padding: 18px; border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 1px;
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .checkout-btn:hover { background: var(--accent); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--black); color: white;
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 600;
+    z-index: 300; transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    background: var(--black); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 24px; font-size: 13px;
+  }
+  footer span { color: var(--accent); }
+
+  @media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 300px; }
+    .hero-left { padding: 60px 24px; }
+    #produits, .filters { padding-left: 24px; padding-right: 24px; }
+    .filters { align-items: flex-start; flex-direction: column; }
+    .filter-actions, .search-field { width: 100%; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .cart-panel { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Kick<span>Zone</span></a>
+  <ul class="nav-links">
+    <li><a href="#produits" onclick="showAllProducts()">Produits</a></li>
+    <li><a href="#produits" onclick="setBadgeFilter('new')">Nouveautés</a></li>
+    <li><a href="#produits" onclick="setBadgeFilter('promo')">Soldes</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Panier
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Collection 2025</div>
+    <h1 class="hero-title">
+      Step<br>into<br>
+      <span>Style.</span>
+    </h1>
+    <p class="hero-desc">Catalogue, filtres, recherche, panier dynamique et commande WhatsApp: une base e-commerce simple pour lancer une boutique.</p>
+    <a href="#produits" class="hero-cta">Shop Now →</a>
+  </div>
+  <div class="hero-right">👟</div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <h2 class="filters-title">PRODUITS</h2>
+  <div class="filter-actions">
+    <input class="search-field" id="searchInput" placeholder="Rechercher un produit..." oninput="renderProducts()">
+    <div class="filter-pills">
+      <button class="pill active" data-filter="Tous">Tous</button>
+      <button class="pill" data-filter="Running">Running</button>
+      <button class="pill" data-filter="Lifestyle">Lifestyle</button>
+      <button class="pill" data-filter="Basket">Basket</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="produits">
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>MON PANIER</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span class="cart-total-price" id="cartTotal">0€</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Commander sur WhatsApp →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Ajouté au panier</div>
+
+<footer>© 2025 <span>KickZone</span> — Tous droits réservés</footer>
+
+<script>
+const products = [
+  { id:1, emoji:'👟', brand:'Nike', name:'Air Max 270', cat:'Lifestyle', price:24500, badge:'Nouveau' },
+  { id:2, emoji:'🥿', brand:'Adidas', name:'Ultraboost 23', cat:'Running', price:27500, badge:'Populaire' },
+  { id:3, emoji:'👠', brand:'Jordan', name:'Air Jordan 1 Retro', cat:'Basket', price:31000, badge:null },
+  { id:4, emoji:'🥾', brand:'New Balance', name:'990v5', cat:'Lifestyle', price:28500, badge:'Promo' },
+  { id:5, emoji:'👟', brand:'Puma', name:'Suede Classic', cat:'Lifestyle', price:13800, badge:null },
+  { id:6, emoji:'👟', brand:'Asics', name:'Gel-Nimbus 25', cat:'Running', price:25500, badge:'New' },
+  { id:7, emoji:'👟', brand:'Reebok', name:'Classic Leather', cat:'Lifestyle', price:15200, badge:null },
+  { id:8, emoji:'🏀', brand:'Nike', name:'Lebron 21', cat:'Basket', price:34000, badge:'Hot' },
+];
+
+let cart = [];
+let activeFilter = 'Tous';
+let activeBadge = null;
+
+function formatPrice(price) {
+  return price.toLocaleString('fr-DZ') + ' DA';
+}
+
+// Render products
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const query = document.getElementById('searchInput') ? document.getElementById('searchInput').value.toLowerCase() : '';
+  const filtered = products.filter(p => {
+    const matchFilter = activeFilter === 'Tous' || p.cat === activeFilter;
+    const matchBadge = !activeBadge ||
+      (activeBadge === 'new' && ['Nouveau', 'New', 'Hot'].includes(p.badge)) ||
+      (activeBadge === 'promo' && p.badge === 'Promo');
+    const matchQuery = p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+    return matchFilter && matchBadge && matchQuery;
+  });
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;background:white;border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center;color:var(--gray)">Aucun produit trouvé</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        ${p.emoji}
+      </div>
+      <div class="product-body">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-footer">
+          <span class="product-price">${formatPrice(p.price)}</span>
+          <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...product, qty: 1});
+  updateCart();
+  showToast(`${product.name} ajouté !`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatPrice(total);
+
+  const container = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Votre panier est vide</p></div>`;
+    return;
+  }
+  container.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-img">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">${formatPrice(i.price * i.qty)}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+          <span class="qty">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          <button class="remove-btn" onclick="removeFromCart(${i.id})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    showToast('Votre panier est vide');
+    return;
+  }
+  const lines = cart.map(i => `- ${i.name} x${i.qty}: ${formatPrice(i.price * i.qty)}`).join('\n');
+  const total = formatPrice(cart.reduce((sum, i) => sum + i.price * i.qty, 0));
+  const msg = encodeURIComponent(`Bonjour KickZone, je souhaite commander:\n${lines}\nTotal: ${total}`);
+  window.open(`https://wa.me/213778464016?text=${msg}`, '_blank');
+}
+
+function showAllProducts() {
+  activeFilter = 'Tous';
+  activeBadge = null;
+  if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.pill').forEach(x => x.classList.toggle('active', x.dataset.filter === 'Tous'));
+  renderProducts();
+}
+
+function setBadgeFilter(type) {
+  activeFilter = 'Tous';
+  activeBadge = type;
+  if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+  renderProducts();
+}
+
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✓ ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Filter pills
+document.querySelectorAll('.pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    activeFilter = p.dataset.filter;
+    activeBadge = null;
+    renderProducts();
+  });
+});
+
+renderProducts();
+</script>
+</body>
+</html>
+

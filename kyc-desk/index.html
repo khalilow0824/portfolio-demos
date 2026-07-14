@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KYC Desk - Application Interne</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef2f7;
+    --panel: #ffffff;
+    --ink: #111827;
+    --muted: #697386;
+    --line: #d8e0ea;
+    --blue: #0f62fe;
+    --cyan: #0891b2;
+    --green: #15803d;
+    --orange: #d97706;
+    --red: #b91c1c;
+    --dark: #101828;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  button, input, select, textarea { font: inherit; }
+
+  .shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+  }
+
+  .sidebar {
+    background: var(--dark);
+    color: white;
+    padding: 24px 18px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 32px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    display: grid;
+    place-items: center;
+  }
+
+  .nav {
+    display: grid;
+    gap: 6px;
+  }
+
+  .nav button {
+    border: 0;
+    background: transparent;
+    color: #b8c2d6;
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .nav button.active,
+  .nav button:hover {
+    color: white;
+    background: rgba(15,98,254,0.18);
+  }
+
+  .secure {
+    margin-top: 34px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .secure strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .secure span {
+    color: #aab7cf;
+    font-size: 13px;
+  }
+
+  main {
+    padding: 26px;
+    overflow: auto;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    max-width: 720px;
+    margin-top: 10px;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    min-height: 42px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 0.8fr auto;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    color: var(--ink);
+    padding: 11px 13px;
+    outline: none;
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .kpi {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .kpi span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .kpi strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .panel-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .panel-title {
+    font-weight: 800;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 14px;
+  }
+
+  th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  tr {
+    cursor: pointer;
+  }
+
+  tr:hover td,
+  tr.active td {
+    background: #f1f6ff;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .client-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: white;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .client-cell small {
+    display: block;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .valid { background: #dcfce7; color: var(--green); }
+  .review { background: #fef3c7; color: var(--orange); }
+  .blocked { background: #fee2e2; color: var(--red); }
+
+  .detail {
+    position: sticky;
+    top: 18px;
+  }
+
+  .profile {
+    padding: 22px;
+  }
+
+  .profile-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .big-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .profile h2 {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .profile p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .risk {
+    margin-top: 16px;
+    border-radius: 14px;
+    padding: 16px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+  }
+
+  .risk span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .bar {
+    height: 10px;
+    border-radius: 999px;
+    background: #dbeafe;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .bar div {
+    height: 100%;
+    width: 72%;
+    border-radius: inherit;
+    background: var(--blue);
+  }
+
+  .notes {
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--dark);
+    color: white;
+    padding: 13px 16px;
+    border-radius: 12px;
+    transform: translateY(90px);
+    opacity: 0;
+    transition: 0.25s ease;
+    box-shadow: 0 20px 40px rgba(16,24,40,0.2);
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  @media (max-width: 1100px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .search-row, .grid { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .detail { position: static; }
+  }
+
+  @media (max-width: 680px) {
+    main { padding: 18px; }
+    header { display: block; }
+    .top-actions { justify-content: stretch; margin-top: 16px; }
+    .btn { width: 100%; }
+    .kpis { grid-template-columns: 1fr; }
+    table { min-width: 760px; }
+    .panel { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-icon">K</span> KYC Desk</div>
+    <nav class="nav">
+      <button class="active" onclick="kycNav(this, 'all')">Recherche client</button>
+      <button onclick="kycNav(this, 'review')">Dossiers à vérifier</button>
+      <button onclick="kycNav(this, 'documents')">Documents</button>
+      <button onclick="kycNav(this, 'history')">Historique</button>
+      <button onclick="kycNav(this, 'settings')">Paramètres</button>
+    </nav>
+    <div class="secure">
+      <strong>Application interne</strong>
+      <span>Démo de consultation client, validation KYC et notes employé.</span>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Application web interne de consultation client</h1>
+        <p class="subtitle">Démo inspirée du projet KYC réalisé en stage: rechercher un client, consulter son dossier, vérifier les documents et suivre le niveau de risque.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" onclick="syncData()">Synchroniser</button>
+        <button class="btn primary" onclick="generateReport()">Générer rapport</button>
+      </div>
+    </header>
+
+    <div class="search-row">
+      <input class="field" id="search" placeholder="Rechercher par nom, téléphone ou CIN..." oninput="renderClients()">
+      <select class="field" id="statusFilter" onchange="renderClients()">
+        <option value="all">Tous les statuts</option>
+        <option value="valid">Validé</option>
+        <option value="review">À vérifier</option>
+        <option value="blocked">Bloqué</option>
+      </select>
+      <select class="field" id="riskFilter" onchange="renderClients()">
+        <option value="all">Tous les risques</option>
+        <option value="Faible">Risque faible</option>
+        <option value="Moyen">Risque moyen</option>
+        <option value="Élevé">Risque élevé</option>
+      </select>
+      <button class="btn primary" onclick="createClient()">Nouveau dossier</button>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><span>Dossiers</span><strong id="totalCount">0</strong></div>
+      <div class="kpi"><span>Validés</span><strong id="validCount">0</strong></div>
+      <div class="kpi"><span>À vérifier</span><strong id="reviewCount">0</strong></div>
+      <div class="kpi"><span>Risque élevé</span><strong id="riskCount">0</strong></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Liste clients</div>
+          <span class="status valid" id="visibleCount">0 résultat</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Client</th><th>Téléphone</th><th>Risque</th><th>Statut</th><th>Dernière MAJ</th></tr>
+          </thead>
+          <tbody id="clientsTable"></tbody>
+        </table>
+      </section>
+
+      <section class="panel detail">
+        <div class="panel-head">
+          <div class="panel-title">Dossier sélectionné</div>
+          <span class="status review" id="selectedStatus">À vérifier</span>
+        </div>
+        <div class="profile" id="profile"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let clients = [
+  { id: 1, name: "Nadia Hamadi", phone: "+213 551 22 10 45", cin: "109842", risk: "Faible", status: "valid", updated: "Aujourd'hui", color: "#0f62fe", score: 86, note: "Client validé. Aucun document manquant." },
+  { id: 2, name: "Sofiane Merad", phone: "+213 660 41 82 77", cin: "883210", risk: "Moyen", status: "review", updated: "Hier", color: "#0891b2", score: 62, note: "Vérifier justificatif d'adresse avant validation." },
+  { id: 3, name: "Imane Bouchama", phone: "+213 770 90 13 65", cin: "558901", risk: "Faible", status: "valid", updated: "12 Juin", color: "#15803d", score: 91, note: "Dossier complet." },
+  { id: 4, name: "Karim Haddad", phone: "+213 541 18 76 30", cin: "771204", risk: "Élevé", status: "blocked", updated: "10 Juin", color: "#b91c1c", score: 34, note: "Compte bloqué: document d'adresse manquant." },
+  { id: 5, name: "Yasmine Cherif", phone: "+213 559 40 22 11", cin: "660023", risk: "Moyen", status: "review", updated: "08 Juin", color: "#d97706", score: 58, note: "Dossier en cours de vérification." }
+];
+
+const labels = { valid: "Validé", review: "À vérifier", blocked: "Bloqué" };
+let selectedId = 1;
+
+function filteredClients() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const status = document.getElementById("statusFilter").value;
+  const risk = document.getElementById("riskFilter").value;
+  return clients.filter(client => {
+    const matchText = client.name.toLowerCase().includes(query) || client.phone.includes(query) || client.cin.includes(query);
+    const matchStatus = status === "all" || client.status === status;
+    const matchRisk = risk === "all" || client.risk === risk;
+    return matchText && matchStatus && matchRisk;
+  });
+}
+
+function renderClients() {
+  const list = filteredClients();
+  document.getElementById("visibleCount").textContent = `${list.length} résultat${list.length > 1 ? "s" : ""}`;
+  document.getElementById("clientsTable").innerHTML = list.map(client => `
+    <tr onclick="selectClient(${client.id})" class="${client.id === selectedId ? "active" : ""}">
+      <td>
+        <div class="client-cell">
+          <div class="avatar" style="background:${client.color}">${client.name[0]}</div>
+          <div><strong>${client.name}</strong><small>CIN ${client.cin}</small></div>
+        </div>
+      </td>
+      <td>${client.phone}</td>
+      <td>${client.risk}</td>
+      <td><span class="status ${client.status}">${labels[client.status]}</span></td>
+      <td>${client.updated}</td>
+    </tr>
+  `).join("");
+  renderStats();
+  renderProfile();
+}
+
+function renderStats() {
+  document.getElementById("totalCount").textContent = clients.length;
+  document.getElementById("validCount").textContent = clients.filter(client => client.status === "valid").length;
+  document.getElementById("reviewCount").textContent = clients.filter(client => client.status === "review").length;
+  document.getElementById("riskCount").textContent = clients.filter(client => client.risk === "Élevé").length;
+}
+
+function renderProfile() {
+  const client = clients.find(item => item.id === selectedId) || clients[0];
+  document.getElementById("selectedStatus").className = `status ${client.status}`;
+  document.getElementById("selectedStatus").textContent = labels[client.status];
+  document.getElementById("profile").innerHTML = `
+    <div class="profile-head">
+      <div class="big-avatar" style="background:${client.color}">${client.name[0]}</div>
+      <div>
+        <h2>${client.name}</h2>
+        <p>${client.phone} · CIN ${client.cin}</p>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="check"><span>Pièce d'identité</span><span class="status valid">OK</span></div>
+      <div class="check"><span>Adresse</span><span class="status ${client.status === "blocked" ? "blocked" : "valid"}">${client.status === "blocked" ? "Manquant" : "OK"}</span></div>
+      <div class="check"><span>Téléphone</span><span class="status valid">Vérifié</span></div>
+      <div class="check"><span>Historique client</span><span class="status ${client.status}">${labels[client.status]}</span></div>
+    </div>
+
+    <div class="risk">
+      <strong>Score de confiance: ${client.score}%</strong>
+      <span>Risque ${client.risk.toLowerCase()} · dernière mise à jour ${client.updated}</span>
+      <div class="bar"><div style="width:${client.score}%"></div></div>
+    </div>
+
+    <textarea class="notes" id="noteInput" placeholder="Ajouter une note interne...">${client.note}</textarea>
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="saveNote()">Enregistrer la note</button>
+  `;
+}
+
+function selectClient(id) {
+  selectedId = id;
+  renderClients();
+}
+
+function setActiveNav(btn) {
+  document.querySelectorAll(".nav button").forEach(item => item.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function kycNav(btn, mode) {
+  setActiveNav(btn);
+  if (mode === "all") {
+    document.getElementById("statusFilter").value = "all";
+    document.getElementById("riskFilter").value = "all";
+    document.getElementById("search").value = "";
+    renderClients();
+    showToast("Recherche globale affichée");
+    return;
+  }
+  if (mode === "review") {
+    document.getElementById("statusFilter").value = "review";
+    document.getElementById("riskFilter").value = "all";
+    renderClients();
+    showToast("Dossiers à vérifier filtrés");
+    return;
+  }
+  if (mode === "documents") {
+    renderDocuments();
+    return;
+  }
+  if (mode === "history") {
+    renderHistory();
+    return;
+  }
+  renderSettings();
+}
+
+function renderDocuments() {
+  const client = clients.find(item => item.id === selectedId) || clients[0];
+  document.getElementById("profile").innerHTML = `
+    <div class="profile-head">
+      <div class="big-avatar" style="background:${client.color}">${client.name[0]}</div>
+      <div><h2>Documents</h2><p>${client.name} · CIN ${client.cin}</p></div>
+    </div>
+    <div class="checklist">
+      <div class="check"><span>Carte identité</span><span class="status valid">Présent</span></div>
+      <div class="check"><span>Justificatif adresse</span><span class="status ${client.status === "blocked" ? "blocked" : "valid"}">${client.status === "blocked" ? "Manquant" : "Présent"}</span></div>
+      <div class="check"><span>Numéro téléphone</span><span class="status valid">Validé</span></div>
+      <div class="check"><span>Signature client</span><span class="status ${client.status === "review" ? "review" : "valid"}">${client.status === "review" ? "À vérifier" : "OK"}</span></div>
+    </div>
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="showToast('Liste documents vérifiée')">Valider les documents</button>
+  `;
+  showToast("Documents du client affichés");
+}
+
+function renderHistory() {
+  const client = clients.find(item => item.id === selectedId) || clients[0];
+  document.getElementById("profile").innerHTML = `
+    <div class="profile-head">
+      <div class="big-avatar" style="background:${client.color}">${client.name[0]}</div>
+      <div><h2>Historique</h2><p>${client.name}</p></div>
+    </div>
+    <div class="checklist">
+      <div class="check"><span>Dossier consulté</span><span>${client.updated}</span></div>
+      <div class="check"><span>Score recalculé</span><span>${client.score}%</span></div>
+      <div class="check"><span>Statut actuel</span><span class="status ${client.status}">${labels[client.status]}</span></div>
+      <div class="check"><span>Note employé</span><span>Enregistrée</span></div>
+    </div>
+  `;
+  showToast("Historique affiché");
+}
+
+function renderSettings() {
+  document.getElementById("profile").innerHTML = `
+    <div class="profile-head">
+      <div class="big-avatar">⚙</div>
+      <div><h2>Paramètres KYC</h2><p>Réglages de validation interne</p></div>
+    </div>
+    <div class="checklist">
+      <label class="check"><span>Validation adresse obligatoire</span><input type="checkbox" checked></label>
+      <label class="check"><span>Score minimal 60%</span><input type="checkbox" checked></label>
+      <label class="check"><span>Blocage risque élevé</span><input type="checkbox" checked></label>
+    </div>
+    <button class="btn primary" style="width:100%;margin-top:12px" onclick="showToast('Paramètres KYC enregistrés')">Enregistrer</button>
+  `;
+}
+
+function createClient() {
+  const id = Date.now();
+  const client = {
+    id,
+    name: "Nouveau Client",
+    phone: "+213 000 00 00 00",
+    cin: String(id).slice(-6),
+    risk: "Moyen",
+    status: "review",
+    updated: "Maintenant",
+    color: "#7c3aed",
+    score: 50,
+    note: "Nouveau dossier à compléter."
+  };
+  clients.unshift(client);
+  selectedId = id;
+  document.getElementById("statusFilter").value = "all";
+  document.getElementById("riskFilter").value = "all";
+  document.getElementById("search").value = "";
+  renderClients();
+  showToast("Nouveau dossier créé");
+}
+
+function syncData() {
+  clients = clients.map(client => ({ ...client, updated: client.id === selectedId ? "Maintenant" : client.updated }));
+  renderClients();
+  showToast("Données synchronisées");
+}
+
+function saveNote() {
+  const note = document.getElementById("noteInput").value;
+  clients = clients.map(client => client.id === selectedId ? { ...client, note, updated: "Maintenant" } : client);
+  renderClients();
+  showToast("Note interne enregistrée");
+}
+
+function generateReport() {
+  const client = clients.find(item => item.id === selectedId) || clients[0];
+  const report = [
+    "Rapport KYC",
+    `Client: ${client.name}`,
+    `Téléphone: ${client.phone}`,
+    `CIN: ${client.cin}`,
+    `Statut: ${labels[client.status]}`,
+    `Risque: ${client.risk}`,
+    `Score: ${client.score}%`,
+    `Note: ${client.note}`
+  ].join("\n");
+  const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `rapport-kyc-${client.cin}.txt`;
+  link.click();
+  URL.revokeObjectURL(url);
+  showToast("Rapport KYC téléchargé");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2400);
+}
+
+renderClients();
+</script>
+</body>
+</html>

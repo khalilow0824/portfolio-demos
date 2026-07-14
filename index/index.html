@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kherfi Khalil - Développeur Web Freelance</title>
+<meta name="description" content="Kherfi Khalil, développeur web freelance disponible à distance. Sites vitrines, boutiques en ligne, dashboards admin, maintenance, QR code et formulaires.">
+<meta name="author" content="Kherfi Khalil">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Kherfi Khalil - Développeur Web Freelance">
+<meta property="og:description" content="Sites web, boutiques en ligne et dashboards admin pour des clients qui veulent une solution claire et fiable.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --ink: #111111;
+    --panel: #151515;
+    --panel-2: #1d1d1d;
+    --white: #f7f4ef;
+    --muted: #a7a19a;
+    --line: #2b2b2b;
+    --accent: #c8ff00;
+    --accent-soft: rgba(200, 255, 0, 0.12);
+    --coral: #ff6b35;
+    --sky: #64d2ff;
+    --green: #8df0a5;
+    --shadow: 0 26px 70px rgba(0, 0, 0, 0.38);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(720px 360px at 78% 12%, rgba(200,255,0,0.1), transparent 70%),
+      radial-gradient(520px 300px at 10% 18%, rgba(255,107,53,0.08), transparent 72%),
+      linear-gradient(180deg, rgba(10,10,10,0) 0%, var(--black) 82%);
+    pointer-events: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  img, iframe {
+    display: block;
+  }
+
+  .container {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .section {
+    padding: 112px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .section-kicker::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    max-width: 760px;
+    font-family: "Syne", Arial, sans-serif;
+    font-size: clamp(34px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: 0;
+  }
+
+  .section-lead {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 18px;
+    margin-top: 22px;
+  }
+
+  .btn {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line);
+    color: var(--white);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-dark {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(10,10,10,0.82);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+  }
+
+  .brand {
+    color: var(--white);
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--white);
+  }
+
+  .nav-contact {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--black) !important;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    align-items: center;
+    padding: 132px 0 70px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.72fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1px solid rgba(200,255,0,0.28);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+
+  .availability::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 7px rgba(200,255,0,0.1);
+  }
+
+  .hero h1 {
+    max-width: 720px;
+    font-family: "Syne", Arial, sans-serif;
+    font-size: clamp(38px, 5.4vw, 72px);
+    line-height: 1.03;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero-text {
+    max-width: 660px;
+    color: var(--muted);
+    font-size: 19px;
+    margin-top: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 700px;
+    margin-top: 44px;
+  }
+
+  .stat {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .stat strong {
+    display: block;
+    color: var(--white);
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 520px;
+  }
+
+  .screen {
+    position: absolute;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 8px;
+    background: #101010;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .screen-main {
+    top: 24px;
+    right: 0;
+  }
+
+  .screen-side {
+    width: 66%;
+    left: -14px;
+    bottom: 34px;
+    background: #151515;
+  }
+
+  .screen-bar {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  .dot:nth-child(2) {
+    background: #ffd166;
+  }
+
+  .dot:nth-child(3) {
+    background: var(--green);
+  }
+
+  .screen-content {
+    min-height: 330px;
+    padding: 26px;
+  }
+
+  .mock-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .mock-title {
+    height: 108px;
+    border-radius: 8px;
+    background:
+      linear-gradient(var(--accent) 0 0) 0 0 / 80% 22px no-repeat,
+      linear-gradient(var(--white) 0 0) 0 38px / 95% 18px no-repeat,
+      linear-gradient(rgba(255,255,255,0.28) 0 0) 0 72px / 70% 12px no-repeat;
+  }
+
+  .mock-card {
+    min-height: 174px;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(100,210,255,0.34), rgba(255,107,53,0.2)),
+      linear-gradient(#242424, #171717);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .mock-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .mock-block {
+    min-height: 92px;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 8px;
+    background:
+      linear-gradient(var(--accent) 0 0) 16px 18px / 42px 8px no-repeat,
+      linear-gradient(rgba(255,255,255,0.22) 0 0) 16px 42px / 78% 8px no-repeat,
+      linear-gradient(rgba(255,255,255,0.13) 0 0) 16px 61px / 55% 8px no-repeat,
+      #1c1c1c;
+  }
+
+  .mini-content {
+    min-height: 220px;
+    padding: 22px;
+    display: grid;
+    gap: 13px;
+  }
+
+  .mini-line {
+    height: 12px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.18);
+  }
+
+  .mini-line:nth-child(1) {
+    width: 68%;
+    background: var(--accent);
+  }
+
+  .mini-line:nth-child(2) {
+    width: 92%;
+  }
+
+  .mini-line:nth-child(3) {
+    width: 77%;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .mini-tile {
+    min-height: 66px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .floating-note {
+    position: absolute;
+    right: 20px;
+    bottom: 5px;
+    max-width: 205px;
+    padding: 16px;
+    border: 1px solid rgba(200,255,0,0.25);
+    border-radius: 8px;
+    background: rgba(10,10,10,0.86);
+    box-shadow: var(--shadow);
+  }
+
+  .floating-note strong {
+    display: block;
+    color: var(--accent);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .floating-note span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 52px;
+  }
+
+  .service-card,
+  .deliverable-card,
+  .price-card,
+  .experience-card,
+  .step,
+  .project-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.035);
+  }
+
+  .service-card {
+    padding: 28px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-label {
+    width: fit-content;
+    padding: 7px 10px;
+    border-radius: 999px;
+    color: var(--black);
+    background: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+
+  .service-card:nth-child(2) .service-label {
+    background: var(--accent);
+  }
+
+  .service-card:nth-child(3) .service-label {
+    background: var(--sky);
+  }
+
+  .service-card:nth-child(4) .service-label {
+    background: var(--green);
+  }
+
+  .service-card h3 {
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 24px;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .service-card p {
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .service-card ul,
+  .project-points,
+  .contact-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .service-card li,
+  .project-points li,
+  .contact-list li {
+    position: relative;
+    color: var(--white);
+    padding-left: 22px;
+    font-size: 14px;
+  }
+
+  .service-card li::before,
+  .price-card li::before,
+  .project-points li::before,
+  .contact-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .pricing {
+    background: #0f0f0f;
+  }
+
+  .pricing-note {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .price-card {
+    min-height: 270px;
+    padding: 24px;
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price-card h3 {
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 21px;
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+
+  .price {
+    color: var(--accent);
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .price small {
+    color: var(--muted);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .price-card ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .price-card li {
+    position: relative;
+    color: var(--white);
+    padding-left: 22px;
+    font-size: 14px;
+  }
+
+  .deliverables {
+    background: #0f0f0f;
+  }
+
+  .deliverable-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 46px;
+  }
+
+  .deliverable-card {
+    min-height: 124px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .deliverable-card strong {
+    color: var(--white);
+    font-size: 15px;
+  }
+
+  .deliverable-card span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .projects-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .projects-head .section-lead {
+    max-width: 440px;
+    margin-top: 0;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 54px;
+  }
+
+  .project-card {
+    overflow: hidden;
+    background: var(--panel);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,255,0,0.36);
+    box-shadow: var(--shadow);
+  }
+
+  .project-preview {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #0c0c0c;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-preview iframe {
+    width: 1280px;
+    height: 860px;
+    border: 0;
+    transform: scale(0.28);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .project-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, rgba(10,10,10,0.28) 100%);
+    pointer-events: none;
+  }
+
+  .project-body {
+    padding: 24px;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .tag {
+    padding: 6px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(200,255,0,0.2);
+    color: var(--accent);
+    background: rgba(200,255,0,0.08);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .project-body h3 {
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 23px;
+    line-height: 1.08;
+    margin-bottom: 12px;
+  }
+
+  .project-body p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: 20px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 50px;
+  }
+
+  .step {
+    padding: 24px;
+    min-height: 210px;
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 900;
+    margin-bottom: 24px;
+  }
+
+  .step h3 {
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .step p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .about {
+    background: #0e0e0e;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 54px;
+    align-items: center;
+    margin-top: 52px;
+  }
+
+  .profile-panel {
+    min-height: 430px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(200,255,0,0.08), transparent 45%),
+      linear-gradient(180deg, var(--panel-2), var(--panel));
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .profile-mark {
+    font-family: "Syne", Arial, sans-serif;
+    font-size: clamp(76px, 10vw, 128px);
+    line-height: 0.82;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .profile-mark span {
+    color: var(--accent);
+  }
+
+  .profile-caption {
+    color: var(--muted);
+    max-width: 320px;
+  }
+
+  .about-copy p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 22px;
+  }
+
+  .about-copy strong {
+    color: var(--white);
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .experience-card {
+    padding: 20px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .experience-card strong {
+    display: block;
+    color: var(--white);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .experience-card span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .skill {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .contact {
+    padding-bottom: 80px;
+  }
+
+  .contact-panel {
+    display: grid;
+    grid-template-columns: 1fr 0.84fr;
+    gap: 44px;
+    padding: 42px;
+    border: 1px solid rgba(200,255,0,0.25);
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(200,255,0,0.11), transparent 48%),
+      var(--panel);
+    box-shadow: var(--shadow);
+  }
+
+  .contact-panel h2 {
+    max-width: 680px;
+    font-family: "Syne", Arial, sans-serif;
+    font-size: clamp(34px, 5vw, 64px);
+    line-height: 0.98;
+    letter-spacing: 0;
+    margin-bottom: 22px;
+  }
+
+  .contact-panel p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 580px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .contact-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(0,0,0,0.18);
+    padding: 22px;
+  }
+
+  .contact-card h3 {
+    font-family: "Syne", Arial, sans-serif;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .contact-list li {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 520ms ease, transform 520ms ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(200,255,0,0.55);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1050px) {
+    .hero-grid,
+    .about-grid,
+    .contact-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      min-height: 440px;
+    }
+
+    .service-grid,
+    .price-grid,
+    .projects-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .deliverable-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .container {
+      width: min(100% - 32px, 1160px);
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+
+    .topbar {
+      position: sticky;
+    }
+
+    .nav {
+      height: auto;
+      padding: 14px 0;
+    }
+
+    .nav-links li:not(:last-child) {
+      display: none;
+    }
+
+    .hero {
+      min-height: auto;
+      padding: 72px 0 66px;
+    }
+
+    .hero-grid {
+      gap: 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 10vw, 52px);
+    }
+
+    .hero-stats,
+    .service-grid,
+    .price-grid,
+    .projects-grid,
+    .deliverable-grid,
+    .process-grid,
+    .experience-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-actions,
+    .contact-actions {
+      flex-direction: column;
+    }
+
+    .btn {
+      width: 100%;
+    }
+
+    .hero-visual {
+      min-height: 380px;
+    }
+
+    .screen-side {
+      width: 74%;
+      left: 0;
+      bottom: 24px;
+    }
+
+    .screen-content {
+      min-height: 260px;
+      padding: 18px;
+    }
+
+    .mock-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .mock-card {
+      min-height: 95px;
+    }
+
+    .floating-note {
+      right: 8px;
+      max-width: 180px;
+    }
+
+    .projects-head {
+      display: block;
+    }
+
+    .projects-head .section-lead {
+      margin-top: 22px;
+    }
+
+    .project-preview {
+      height: 210px;
+    }
+
+    .contact-panel {
+      padding: 26px;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand {
+      font-size: 18px;
+    }
+
+    .nav-contact {
+      padding: 9px 12px;
+      font-size: 13px !important;
+    }
+
+    .hero-text,
+    .section-lead,
+    .contact-panel p {
+      font-size: 16px;
+    }
+
+    .project-preview iframe {
+      transform: scale(0.23);
+    }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a href="#accueil" class="brand">khalil<span>.</span>dev</a>
+    <ul class="nav-links" aria-label="Navigation principale">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#process">Méthode</a></li>
+      <li><a href="#contact" class="nav-contact">Demander un devis</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="availability">Disponible à distance pour missions freelance</div>
+        <h1>Je réalise des sites web et applications auxquels un client peut faire confiance.</h1>
+        <p class="hero-text">
+          Je suis Kherfi Khalil, étudiant en licence informatique et développeur web freelance.
+          Je crée des sites vitrines, boutiques en ligne, dashboards admin et outils internes clairs,
+          modernes et prêts à être utilisés.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/213778464016?text=Bonjour%20Khalil%2C%20j%27ai%20un%20projet%20web%20%C3%A0%20discuter." target="_blank" rel="noopener">Parler de mon projet</a>
+          <a class="btn btn-secondary" href="#projets">Voir les démos</a>
+        </div>
+        <div class="hero-stats" aria-label="Informations clés">
+          <div class="stat">
+            <strong>24h</strong>
+            <span>pour répondre au premier message</span>
+          </div>
+          <div class="stat">
+            <strong>Devis</strong>
+            <span>adapté à chaque projet</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>responsive mobile et desktop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="screen screen-main">
+          <div class="screen-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="screen-content">
+            <div class="mock-hero">
+              <div class="mock-title"></div>
+              <div class="mock-card"></div>
+            </div>
+            <div class="mock-row">
+              <div class="mock-block"></div>
+              <div class="mock-block"></div>
+              <div class="mock-block"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen screen-side">
+          <div class="screen-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="mini-content">
+            <span class="mini-line"></span>
+            <span class="mini-line"></span>
+            <span class="mini-line"></span>
+            <div class="mini-grid">
+              <span class="mini-tile"></span>
+              <span class="mini-tile"></span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-note">
+          <strong>Idée -> app</strong>
+          <span>Je clarifie le besoin, je développe, puis je livre une solution utilisable.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-kicker reveal">Services</div>
+      <h2 class="section-title reveal">Ce que je peux créer pour ton projet.</h2>
+      <p class="section-lead reveal">
+        Je travaille avec des clients qui veulent avancer simplement: une idée claire, une solution propre,
+        et un résultat utilisable sur téléphone comme sur ordinateur.
+      </p>
+
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <span class="service-label">Vitrine</span>
+          <h3>Site professionnel</h3>
+          <p>Pour présenter une activité, rassurer les visiteurs et recevoir plus facilement des demandes.</p>
+          <ul>
+            <li>Accueil, services, projets, contact</li>
+            <li>Version mobile soignée</li>
+            <li>WhatsApp, email ou formulaire</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-label">Vente</span>
+          <h3>Boutique simple</h3>
+          <p>Pour présenter des produits, recevoir des commandes et donner une image plus sérieuse à une marque.</p>
+          <ul>
+            <li>Catalogue produits</li>
+            <li>Panier dynamique</li>
+            <li>Commande WhatsApp ou formulaire</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-label">Admin</span>
+          <h3>Dashboard ou outil interne</h3>
+          <p>Pour organiser des données, gérer des clients, suivre des commandes ou créer une application métier.</p>
+          <ul>
+            <li>CRUD clients ou produits</li>
+            <li>Tableaux et statistiques</li>
+            <li>Base .NET, SQL ou API REST</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-label">Suivi</span>
+          <h3>Maintenance, QR code et formulaires</h3>
+          <p>Pour améliorer un site existant, corriger des problèmes ou ajouter des fonctionnalités rapides.</p>
+          <ul>
+            <li>Correction et petites évolutions</li>
+            <li>Menus QR code et pages de contact</li>
+            <li>Formulaires et intégrations simples</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing" id="tarifs">
+    <div class="container">
+      <div class="section-kicker reveal">Tarifs</div>
+      <h2 class="section-title reveal">Mes prix de lancement.</h2>
+      <p class="section-lead reveal">
+        Chaque projet est différent, donc je confirme toujours le prix après avoir compris le besoin.
+        Cette grille donne une base claire pour commencer.
+      </p>
+      <p class="pricing-note reveal">
+        Les prix sont indicatifs, en dinars algériens, hors nom de domaine, hébergement et services externes.
+      </p>
+
+      <div class="price-grid">
+        <article class="price-card reveal">
+          <h3>Site vitrine</h3>
+          <div class="price">25 000 DA <small>à partir de</small></div>
+          <ul>
+            <li>Une page ou mini-site professionnel</li>
+            <li>Version mobile et desktop</li>
+            <li>Contact WhatsApp ou formulaire</li>
+          </ul>
+        </article>
+
+        <article class="price-card reveal">
+          <h3>Boutique en ligne simple</h3>
+          <div class="price">60 000 DA <small>à partir de</small></div>
+          <ul>
+            <li>Catalogue produits</li>
+            <li>Panier simple</li>
+            <li>Commande WhatsApp ou formulaire</li>
+          </ul>
+        </article>
+
+        <article class="price-card reveal">
+          <h3>Dashboard admin</h3>
+          <div class="price">90 000 DA <small>à partir de</small></div>
+          <ul>
+            <li>Tableaux de données</li>
+            <li>Gestion clients, produits ou absences</li>
+            <li>Base .NET, SQL ou API REST</li>
+          </ul>
+        </article>
+
+        <article class="price-card reveal">
+          <h3>Maintenance et ajouts</h3>
+          <div class="price">8 000 DA <small>/ mois</small></div>
+          <ul>
+            <li>Corrections et petites modifications</li>
+            <li>QR code, formulaires, pages simples</li>
+            <li>Suivi selon le besoin du client</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section deliverables">
+    <div class="container">
+      <div class="section-kicker reveal">Livrables</div>
+      <h2 class="section-title reveal">Ce que je livre avec sérieux.</h2>
+      <div class="deliverable-grid">
+        <div class="deliverable-card reveal">
+          <strong>Design responsive</strong>
+          <span>Adapté mobile, tablette et desktop.</span>
+        </div>
+        <div class="deliverable-card reveal">
+          <strong>Code propre</strong>
+          <span>Structure claire et facile à reprendre.</span>
+        </div>
+        <div class="deliverable-card reveal">
+          <strong>SEO de base</strong>
+          <span>Titres, descriptions et structure lisible.</span>
+        </div>
+        <div class="deliverable-card reveal">
+          <strong>Contact rapide</strong>
+          <span>WhatsApp, email, formulaire ou QR code selon le besoin.</span>
+        </div>
+        <div class="deliverable-card reveal">
+          <strong>Maintenance</strong>
+          <span>Corrections et évolutions possibles après livraison.</span>
+        </div>
+        <div class="deliverable-card reveal">
+          <strong>Passage de relais</strong>
+          <span>Explication simple pour modifier le contenu.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projets">
+    <div class="container">
+      <div class="projects-head">
+        <div>
+          <div class="section-kicker reveal">Réalisations</div>
+          <h2 class="section-title reveal">Une démo pour chaque compétence que je propose.</h2>
+        </div>
+        <p class="section-lead reveal">
+          Chaque projet montre un cas réel ou vendable: site vitrine, boutique, dashboard, application métier, KYC, formulaire et QR code.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-preview">
+            <iframe src="restaurant.html" title="Aperçu du site restaurant Le Délice" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Site vitrine</span>
+              <span class="tag">WhatsApp</span>
+              <span class="tag">QR menu</span>
+            </div>
+            <h3>Le Délice</h3>
+            <p>Une vitrine restaurant avec menu, panier multi-commandes et checkout WhatsApp.</p>
+            <ul class="project-points">
+              <li>Menu interactif par catégories</li>
+              <li>Panier avec quantités et total</li>
+              <li>Commande WhatsApp récapitulative</li>
+            </ul>
+            <a class="project-link" href="restaurant.html">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-preview">
+            <iframe src="ecommerce.html" title="Aperçu de la boutique KickZone" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">E-commerce</span>
+              <span class="tag">Panier</span>
+            </div>
+            <h3>KickZone</h3>
+            <p>Une boutique sneakers avec catalogue, recherche, filtres, panier dynamique et commande WhatsApp.</p>
+            <ul class="project-points">
+              <li>Recherche et filtres par catégorie</li>
+              <li>Ajout, quantité et suppression panier</li>
+              <li>Total et message de commande générés</li>
+            </ul>
+            <a class="project-link" href="ecommerce.html">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-preview">
+            <iframe src="dashboard.html" title="Aperçu du dashboard AdminPro" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Dashboard</span>
+              <span class="tag">CRUD</span>
+            </div>
+            <h3>AdminPro</h3>
+            <p>Une interface admin avec statistiques, tableaux, recherche et gestion d'utilisateurs.</p>
+            <ul class="project-points">
+              <li>Vues dashboard, utilisateurs et commandes</li>
+              <li>Modal de création et notifications</li>
+              <li>Graphiques et tableaux lisibles</li>
+            </ul>
+            <a class="project-link" href="dashboard.html">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-preview">
+            <iframe src="absences.html" title="Aperçu de l'application de gestion des absences" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">App métier</span>
+              <span class="tag">Mobile</span>
+              <span class="tag">CRUD</span>
+            </div>
+            <h3>Attendly</h3>
+            <p>Une application de gestion des absences avec recherche, filtres, statuts et statistiques automatiques.</p>
+            <ul class="project-points">
+              <li>Feuille d'appel interactive</li>
+              <li>Vue mobile professeur</li>
+              <li>Export et résumé simulés</li>
+            </ul>
+            <a class="project-link" href="absences.html">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-preview">
+            <iframe src="kyc.html" title="Aperçu de l'application interne KYC" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">KYC</span>
+              <span class="tag">Interne</span>
+              <span class="tag">Recherche</span>
+            </div>
+            <h3>KYC Desk</h3>
+            <p>Une application interne pour rechercher un client, consulter son dossier et suivre les vérifications.</p>
+            <ul class="project-points">
+              <li>Filtres par statut et risque</li>
+              <li>Dossier client détaillé</li>
+              <li>Notes internes et score confiance</li>
+            </ul>
+            <a class="project-link" href="kyc.html">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-preview">
+            <iframe src="form-qr.html" title="Aperçu de la démo formulaire et QR code" loading="lazy"></iframe>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Formulaire</span>
+              <span class="tag">QR code</span>
+              <span class="tag">Leads</span>
+            </div>
+            <h3>LeadKit</h3>
+            <p>Une démo de formulaire, QR code et tableau de demandes pour commerces et petites entreprises.</p>
+            <ul class="project-points">
+              <li>Formulaire de demande client</li>
+              <li>QR code menu ou contact</li>
+              <li>Liste de leads mise à jour</li>
+            </ul>
+            <a class="project-link" href="form-qr.html">Ouvrir la démo &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-kicker reveal">Méthode</div>
+      <h2 class="section-title reveal">Un déroulé clair pour éviter les projets flous.</h2>
+      <div class="process-grid">
+        <article class="step reveal">
+          <span class="step-number">1</span>
+          <h3>Brief</h3>
+          <p>On clarifie l'objectif, les pages, les contenus et le public visé.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-number">2</span>
+          <h3>Structure</h3>
+          <p>Je propose une organisation de page simple, lisible et orientée conversion.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-number">3</span>
+          <h3>Développement</h3>
+          <p>Je construis une version responsive avec les interactions nécessaires.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-number">4</span>
+          <h3>Livraison</h3>
+          <p>On vérifie le rendu, on corrige, puis je t'aide à mettre le site en ligne.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="apropos">
+    <div class="container">
+      <div class="section-kicker reveal">Profil</div>
+      <h2 class="section-title reveal">Un développeur sérieux, orienté résultat.</h2>
+
+      <div class="about-grid">
+        <div class="profile-panel reveal">
+          <div class="profile-mark">Kherfi<span>.</span></div>
+          <p class="profile-caption">Étudiant en licence informatique et développeur web freelance, disponible à distance.</p>
+        </div>
+        <div class="about-copy reveal">
+          <p>
+            Je suis <strong>Kherfi Khalil</strong>, étudiant en licence informatique et développeur web freelance.
+            Mon objectif est simple: créer des applications et sites web que mes clients peuvent vraiment utiliser dans leur activité.
+          </p>
+          <p>
+            J'aime transformer un besoin concret en solution claire: une interface propre, un parcours simple,
+            des fonctionnalités utiles et un rendu professionnel.
+          </p>
+          <div class="experience-grid" aria-label="Expériences réelles">
+            <div class="experience-card">
+              <strong>Application mobile de gestion des absences</strong>
+              <span>Créée pour gérer les absences des étudiants. Elle est utilisée par mon professeur.</span>
+            </div>
+            <div class="experience-card">
+              <strong>Application web interne KYC</strong>
+              <span>Réalisée pendant mon stage pour aider les employés à consulter les informations clients.</span>
+            </div>
+          </div>
+          <div class="skills" aria-label="Compétences">
+            <span class="skill">HTML / CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">.NET / C#</span>
+            <span class="skill">SQL</span>
+            <span class="skill">API REST</span>
+            <span class="skill">Responsive Design</span>
+            <span class="skill">Git / GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-panel reveal">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2>Tu as un projet web à lancer ?</h2>
+          <p>
+            Envoie-moi ton idée, le type de site ou d'application que tu veux, et les fonctionnalités importantes.
+            Je te réponds avec une proposition claire, un prix adapté et un délai selon ton projet.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/213778464016?text=Bonjour%20Khalil%2C%20je%20veux%20r%C3%A9aliser%20un%20site%20ou%20une%20application.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+            <a class="btn btn-dark" href="mailto:khalilkherfi2005@gmail.com?subject=Demande%20de%20site%20ou%20application%20web&body=Bonjour%20Khalil%2C%0D%0A%0D%0AJe%20souhaite%20r%C3%A9aliser%20un%20projet%20web.%0D%0AType%20de%20projet%20%3A%0D%0AObjectif%20%3A%0D%0AFonctionnalit%C3%A9s%20souhait%C3%A9es%20%3A%0D%0AD%C3%A9lai%20souhait%C3%A9%20%3A%0D%0ABudget%20approximatif%20%3A%0D%0A%0D%0AMerci.">Envoyer un brief par email</a>
+          </div>
+        </div>
+        <aside class="contact-card" aria-label="Informations de contact">
+          <h3>Pour aller vite</h3>
+          <ul class="contact-list">
+            <li>WhatsApp: +213 778 46 40 16</li>
+            <li>Email: khalilkherfi2005@gmail.com</li>
+            <li>LinkedIn: Khalil Kherfi</li>
+            <li>Réponse sous 24h</li>
+            <li>Sites vitrines, boutiques, dashboards, maintenance, QR code et formulaires</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> - Kherfi Khalil</span>
+    <span>Développeur web freelance disponible à distance.</span>
+  </div>
+</footer>
+
+<script>
+  const year = document.getElementById("year");
+  year.textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+
+  document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+</script>
+</body>
+</html>

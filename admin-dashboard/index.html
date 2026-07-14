@@ -1,0 +1,946 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --sidebar: #13151e;
+    --card: #1a1d28;
+    --card2: #1f2235;
+    --border: rgba(255,255,255,0.07);
+    --white: #e8eaf0;
+    --gray: #6b7280;
+    --blue: #4f8ef7;
+    --green: #22c55e;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --accent: #4f8ef7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    display: flex; height: 100vh; overflow: hidden;
+    font-size: 14px;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    padding: 0;
+    overflow-y: auto;
+  }
+  .sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 16px;
+  }
+  .logo-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .sidebar-nav { padding: 16px 12px; flex: 1; }
+  .nav-section { margin-bottom: 24px; }
+  .nav-section-label {
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gray);
+    padding: 0 8px; margin-bottom: 6px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.2s;
+    color: var(--gray); font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: rgba(79,142,247,0.08); color: var(--white); }
+  .nav-item.active { background: rgba(79,142,247,0.15); color: var(--blue); }
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-badge {
+    margin-left: auto; background: var(--red);
+    color: white; font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 100px;
+  }
+
+  .sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .user-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border-radius: 10px;
+    background: var(--card); cursor: pointer;
+  }
+  .user-avatar {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  .user-name { font-weight: 600; font-size: 13px; }
+  .user-role { font-size: 11px; color: var(--gray); }
+
+  /* MAIN */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .topbar {
+    height: 64px; background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .topbar-title { font-size: 18px; font-weight: 700; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .topbar-btn {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--white); padding: 8px 16px;
+    border-radius: 8px; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+  }
+  .topbar-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .topbar-btn.primary {
+    background: var(--blue); border-color: var(--blue); color: white;
+  }
+  .topbar-btn.primary:hover { background: #3d7de8; }
+
+  .content { flex: 1; overflow-y: auto; padding: 28px; }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(79,142,247,0.3); }
+  .stat-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+  }
+  .stat-card.blue::before { background: var(--blue); }
+  .stat-card.green::before { background: var(--green); }
+  .stat-card.orange::before { background: var(--orange); }
+  .stat-card.purple::before { background: var(--purple); }
+
+  .stat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .stat-label { font-size: 13px; color: var(--gray); font-weight: 500; }
+  .stat-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .stat-icon.blue { background: rgba(79,142,247,0.15); }
+  .stat-icon.green { background: rgba(34,197,94,0.15); }
+  .stat-icon.orange { background: rgba(245,158,11,0.15); }
+  .stat-icon.purple { background: rgba(168,85,247,0.15); }
+  .stat-value { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+  .stat-change {
+    font-size: 12px; display: flex; align-items: center; gap: 4px;
+  }
+  .stat-change.up { color: var(--green); }
+  .stat-change.down { color: var(--red); }
+
+  /* CHARTS ROW */
+  .charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .chart-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+  }
+  .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .chart-title { font-weight: 600; font-size: 15px; }
+  .chart-badge {
+    background: rgba(79,142,247,0.1); border: 1px solid rgba(79,142,247,0.2);
+    color: var(--blue); font-size: 11px; padding: 4px 10px; border-radius: 100px;
+  }
+
+  /* Bar Chart */
+  .bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 160px; }
+  .bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .bar-wrap { flex: 1; display: flex; align-items: flex-end; width: 100%; }
+  .bar {
+    width: 100%; border-radius: 6px 6px 0 0;
+    transition: opacity 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .bar:hover { opacity: 0.8; }
+  .bar-label { font-size: 11px; color: var(--gray); }
+
+  /* Donut */
+  .donut-chart { display: flex; flex-direction: column; gap: 16px; }
+  .donut-wrap { display: flex; justify-content: center; }
+  svg.donut { transform: rotate(-90deg); }
+  .donut-legends { display: flex; flex-direction: column; gap: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-val { margin-left: auto; font-weight: 600; }
+
+  /* TABLE */
+  .table-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .table-header {
+    padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input {
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--white); padding: 8px 14px;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 13px; outline: none; width: 220px;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--blue); }
+  .search-input::placeholder { color: var(--gray); }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    padding: 12px 24px;
+    text-align: left; font-size: 12px;
+    color: var(--gray); font-weight: 600;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.03); }
+  td { padding: 14px 24px; }
+
+  .user-cell { display: flex; align-items: center; gap: 12px; }
+  .mini-avatar {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; flex-shrink: 0;
+  }
+  .user-cell-name { font-weight: 600; font-size: 14px; }
+  .user-cell-email { font-size: 12px; color: var(--gray); }
+
+  .status-badge {
+    padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600;
+  }
+  .status-active { background: rgba(34,197,94,0.15); color: var(--green); }
+  .status-pending { background: rgba(245,158,11,0.15); color: var(--orange); }
+  .status-inactive { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  .action-btns { display: flex; gap: 8px; }
+  .action-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--gray); padding: 6px 12px;
+    border-radius: 6px; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 12px;
+    transition: all 0.2s;
+  }
+  .action-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .action-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    z-index: 200; display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px; width: 480px;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(0.95) translateY(-10px); }
+    to { opacity:1; transform:scale(1) translateY(0); }
+  }
+  .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 12px; color: var(--gray); margin-bottom: 6px; display: block; font-weight: 600; letter-spacing: 0.5px; }
+  .form-input, .form-select {
+    width: 100%; background: var(--card2); border: 1px solid var(--border);
+    color: var(--white); padding: 10px 14px;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 14px; outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-select:focus { border-color: var(--blue); }
+  .form-input::placeholder { color: var(--gray); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+  .btn {
+    padding: 10px 24px; border-radius: 8px;
+    border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-ghost {
+    background: none; border: 1px solid var(--border); color: var(--gray);
+  }
+  .btn-ghost:hover { border-color: var(--white); color: var(--white); }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: #3d7de8; }
+  .btn-danger { background: var(--red); color: white; }
+
+  /* NOTIFICATION */
+  .notif {
+    position: fixed; top: 20px; right: 20px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    z-index: 300; font-size: 14px;
+    transform: translateX(200px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+    min-width: 280px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .notif.show { transform: translateX(0); opacity: 1; }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .charts-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚡</div>
+      AdminPro
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-label">Principal</div>
+      <div class="nav-item active" onclick="switchView('dashboard', this)">
+        <span class="icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="switchView('users', this)">
+        <span class="icon">👥</span> Utilisateurs
+        <span class="nav-badge">4</span>
+      </div>
+      <div class="nav-item" onclick="switchView('orders', this)">
+        <span class="icon">📦</span> Commandes
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Analyse</div>
+      <div class="nav-item" onclick="switchView('stats', this)">
+        <span class="icon">📈</span> Statistiques
+      </div>
+      <div class="nav-item" onclick="switchView('revenue', this)">
+        <span class="icon">💰</span> Revenus
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Système</div>
+      <div class="nav-item" onclick="switchView('settings', this)">
+        <span class="icon">⚙️</span> Paramètres
+      </div>
+      <div class="nav-item" onclick="switchView('security', this)">
+        <span class="icon">🔒</span> Sécurité
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">A</div>
+      <div>
+        <div class="user-name">Admin</div>
+        <div class="user-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-right">
+      <button class="topbar-btn" onclick="showNotif('Données actualisées !','var(--green)')">🔄 Actualiser</button>
+      <button class="topbar-btn primary" onclick="openModal()">+ Nouveau</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD VIEW -->
+    <div class="view active" id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-header">
+            <div class="stat-label">Chiffre d'affaires</div>
+            <div class="stat-icon blue">💰</div>
+          </div>
+          <div class="stat-value">€48,230</div>
+          <div class="stat-change up">↑ +12.5% ce mois</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header">
+            <div class="stat-label">Commandes</div>
+            <div class="stat-icon green">📦</div>
+          </div>
+          <div class="stat-value">1,284</div>
+          <div class="stat-change up">↑ +8.2% cette semaine</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-header">
+            <div class="stat-label">Clients actifs</div>
+            <div class="stat-icon orange">👥</div>
+          </div>
+          <div class="stat-value">3,647</div>
+          <div class="stat-change up">↑ +5.1% ce mois</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header">
+            <div class="stat-label">Taux conversion</div>
+            <div class="stat-icon purple">📈</div>
+          </div>
+          <div class="stat-value">68.4%</div>
+          <div class="stat-change down">↓ -2.3% vs mois dernier</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Revenus mensuels</div>
+            <div class="chart-badge">2025</div>
+          </div>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Répartition</div>
+          </div>
+          <div class="donut-chart">
+            <div class="donut-wrap">
+              <svg class="donut" width="120" height="120" viewBox="0 0 120 120">
+                <circle r="45" cx="60" cy="60" fill="none" stroke="#1f2235" stroke-width="18"/>
+                <circle r="45" cx="60" cy="60" fill="none" stroke="#4f8ef7" stroke-width="18"
+                  stroke-dasharray="113 170" stroke-dashoffset="0"/>
+                <circle r="45" cx="60" cy="60" fill="none" stroke="#22c55e" stroke-width="18"
+                  stroke-dasharray="57 226" stroke-dashoffset="-113"/>
+                <circle r="45" cx="60" cy="60" fill="none" stroke="#a855f7" stroke-width="18"
+                  stroke-dasharray="40 243" stroke-dashoffset="-170"/>
+              </svg>
+            </div>
+            <div class="donut-legends">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--blue)"></div>
+                <span>Sneakers</span>
+                <span class="legend-val">40%</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--green)"></div>
+                <span>Vêtements</span>
+                <span class="legend-val">20%</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--purple)"></div>
+                <span>Accessoires</span>
+                <span class="legend-val">15%</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--gray)"></div>
+                <span>Autres</span>
+                <span class="legend-val">25%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <div style="font-weight:600;font-size:15px">Dernières commandes</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Client</th><th>Produit</th><th>Total</th><th>Statut</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--gray)">#4821</td>
+              <td>Ahmed K.</td>
+              <td>Nike Air Max 270</td>
+              <td style="font-weight:600">159€</td>
+              <td><span class="status-badge status-active">Livré</span></td>
+              <td style="color:var(--gray)">20 Mar 2025</td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray)">#4820</td>
+              <td>Sara M.</td>
+              <td>Adidas Ultraboost</td>
+              <td style="font-weight:600">179€</td>
+              <td><span class="status-badge status-pending">En cours</span></td>
+              <td style="color:var(--gray)">20 Mar 2025</td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray)">#4819</td>
+              <td>Younes B.</td>
+              <td>Air Jordan 1 Retro</td>
+              <td style="font-weight:600">199€</td>
+              <td><span class="status-badge status-active">Livré</span></td>
+              <td style="color:var(--gray)">19 Mar 2025</td>
+            </tr>
+            <tr>
+              <td style="color:var(--gray)">#4818</td>
+              <td>Ines T.</td>
+              <td>New Balance 990v5</td>
+              <td style="font-weight:600">185€</td>
+              <td><span class="status-badge status-inactive">Annulé</span></td>
+              <td style="color:var(--gray)">19 Mar 2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS VIEW -->
+    <div class="view" id="view-users">
+      <div class="table-card">
+        <div class="table-header">
+          <div style="font-weight:600;font-size:15px">Utilisateurs <span style="color:var(--gray);font-size:13px" id="userCount">(4)</span></div>
+          <input type="text" class="search-input" placeholder="🔍 Rechercher..." oninput="filterUsers(this.value)">
+        </div>
+        <table>
+          <thead>
+            <tr><th>Utilisateur</th><th>Rôle</th><th>Inscrit</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ORDERS VIEW -->
+    <div class="view" id="view-orders">
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <div class="stat-header"><div class="stat-label">En attente</div><div class="stat-icon green">⏳</div></div>
+          <div class="stat-value">24</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-header"><div class="stat-label">En livraison</div><div class="stat-icon blue">🚚</div></div>
+          <div class="stat-value">38</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header"><div class="stat-label">Livrées</div><div class="stat-icon purple">✅</div></div>
+          <div class="stat-value">1,222</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-header"><div class="stat-label">Annulées</div><div class="stat-icon orange">❌</div></div>
+          <div class="stat-value">12</div>
+        </div>
+      </div>
+      <div class="table-card" style="margin-top:16px">
+        <div class="table-header"><div style="font-weight:600">Toutes les commandes</div></div>
+        <table>
+          <thead><tr><th>ID</th><th>Client</th><th>Produit</th><th>Total</th><th>Statut</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--gray)">#4821</td><td>Ahmed K.</td><td>Nike Air Max</td><td>159€</td><td><span class="status-badge status-active">Livré</span></td><td style="color:var(--gray)">20/03</td></tr>
+            <tr><td style="color:var(--gray)">#4820</td><td>Sara M.</td><td>Adidas Ultraboost</td><td>179€</td><td><span class="status-badge status-pending">En cours</span></td><td style="color:var(--gray)">20/03</td></tr>
+            <tr><td style="color:var(--gray)">#4819</td><td>Younes B.</td><td>Jordan 1 Retro</td><td>199€</td><td><span class="status-badge status-active">Livré</span></td><td style="color:var(--gray)">19/03</td></tr>
+            <tr><td style="color:var(--gray)">#4818</td><td>Ines T.</td><td>New Balance 990</td><td>185€</td><td><span class="status-badge status-inactive">Annulé</span></td><td style="color:var(--gray)">19/03</td></tr>
+            <tr><td style="color:var(--gray)">#4817</td><td>Karim L.</td><td>Puma Suede</td><td>89€</td><td><span class="status-badge status-pending">En cours</span></td><td style="color:var(--gray)">18/03</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STATS VIEW -->
+    <div class="view" id="view-stats">
+      <div class="stats-grid" style="margin-bottom:24px">
+        <div class="stat-card blue">
+          <div class="stat-header"><div class="stat-label">Pages vues</div><div class="stat-icon blue">👁️</div></div>
+          <div class="stat-value">142K</div>
+          <div class="stat-change up">↑ +18% ce mois</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header"><div class="stat-label">Visiteurs uniques</div><div class="stat-icon green">🧑</div></div>
+          <div class="stat-value">38,492</div>
+          <div class="stat-change up">↑ +9.4%</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-header"><div class="stat-label">Taux de rebond</div><div class="stat-icon orange">↩️</div></div>
+          <div class="stat-value">34.2%</div>
+          <div class="stat-change down">↓ -2.1%</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header"><div class="stat-label">Durée moy. session</div><div class="stat-icon purple">⏱️</div></div>
+          <div class="stat-value">3m 42s</div>
+          <div class="stat-change up">↑ +0.5s</div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><div class="chart-title">Trafic sur 7 jours</div></div>
+        <div class="bar-chart" id="trafficChart"></div>
+      </div>
+    </div>
+
+    <!-- REVENUE VIEW -->
+    <div class="view" id="view-revenue">
+      <div class="stats-grid" style="margin-bottom:24px">
+        <div class="stat-card blue">
+          <div class="stat-header"><div class="stat-label">Revenu net</div><div class="stat-icon blue">💳</div></div>
+          <div class="stat-value">36,420€</div>
+          <div class="stat-change up">↑ +14.1% ce mois</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header"><div class="stat-label">Panier moyen</div><div class="stat-icon green">🧾</div></div>
+          <div class="stat-value">128€</div>
+          <div class="stat-change up">↑ +6.8%</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-header"><div class="stat-label">Remboursements</div><div class="stat-icon orange">↩️</div></div>
+          <div class="stat-value">920€</div>
+          <div class="stat-change down">↓ -3.2%</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header"><div class="stat-label">Factures payées</div><div class="stat-icon purple">✅</div></div>
+          <div class="stat-value">92%</div>
+          <div class="stat-change up">↑ +4.5%</div>
+        </div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-header"><div class="chart-title">Prévision revenus</div><div class="chart-badge">Trimestre</div></div>
+          <div class="bar-chart" id="revenueChart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><div class="chart-title">Actions rapides</div></div>
+          <div style="display:grid;gap:10px">
+            <button class="topbar-btn" onclick="showNotif('Facture créée','var(--green)')">➕ Créer facture</button>
+            <button class="topbar-btn" onclick="showNotif('Rapport exporté','var(--blue)')">⬇️ Export PDF</button>
+            <button class="topbar-btn" onclick="showNotif('Relances envoyées','var(--orange)')">📩 Relancer clients</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div class="view" id="view-settings">
+      <div class="table-card">
+        <div class="table-header"><div style="font-weight:600">Paramètres boutique</div></div>
+        <div style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+          <div class="form-group">
+            <label class="form-label">Nom boutique</label>
+            <input class="form-input" value="AdminPro Store">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Devise</label>
+            <select class="form-select"><option>EUR</option><option>DZD</option><option>USD</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email support</label>
+            <input class="form-input" value="support@adminpro.demo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mode livraison</label>
+            <select class="form-select"><option>Standard + Express</option><option>Standard seulement</option></select>
+          </div>
+          <div style="grid-column:1/-1;display:flex;justify-content:flex-end">
+            <button class="btn btn-primary" onclick="showNotif('Paramètres enregistrés','var(--green)')">Enregistrer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY VIEW -->
+    <div class="view" id="view-security">
+      <div class="stats-grid" style="margin-bottom:24px">
+        <div class="stat-card green">
+          <div class="stat-header"><div class="stat-label">2FA activée</div><div class="stat-icon green">🔐</div></div>
+          <div class="stat-value">8/10</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-header"><div class="stat-label">Sessions actives</div><div class="stat-icon blue">🖥️</div></div>
+          <div class="stat-value">14</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-header"><div class="stat-label">Alertes</div><div class="stat-icon orange">⚠️</div></div>
+          <div class="stat-value">3</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header"><div class="stat-label">Sauvegardes</div><div class="stat-icon purple">💾</div></div>
+          <div class="stat-value">OK</div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-header"><div style="font-weight:600">Journal sécurité</div></div>
+        <table>
+          <thead><tr><th>Événement</th><th>Utilisateur</th><th>IP</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td>Connexion admin</td><td>Admin</td><td>192.168.1.21</td><td><span class="status-badge status-active">Autorisé</span></td></tr>
+            <tr><td>Export commandes</td><td>Manager</td><td>192.168.1.44</td><td><span class="status-badge status-active">Autorisé</span></td></tr>
+            <tr><td>Tentative échouée</td><td>Inconnu</td><td>45.84.22.10</td><td><span class="status-badge status-inactive">Bloqué</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle">➕ Nouvel utilisateur</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Prénom</label>
+        <input type="text" class="form-input" placeholder="Ahmed" id="newFirstName">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nom</label>
+        <input type="text" class="form-input" placeholder="Kader" id="newLastName">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="ahmed@email.com" id="newEmail">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Rôle</label>
+      <select class="form-select" id="newRole">
+        <option value="user">Utilisateur</option>
+        <option value="admin">Admin</option>
+        <option value="manager">Manager</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="cancelModal()">Annuler</button>
+      <button class="btn btn-primary" id="modalSubmit" onclick="addUser()">Créer l'utilisateur</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif">
+  <div class="notif-dot" id="notifDot"></div>
+  <span id="notifMsg"></span>
+</div>
+
+<script>
+// DATA
+let users = [
+  { id:1, name:'Ahmed Kader', email:'ahmed@email.com', role:'Admin', date:'Jan 2025', status:'active', emoji:'🧑', color:'#4f8ef7' },
+  { id:2, name:'Sara Mansouri', email:'sara@email.com', role:'Manager', date:'Fév 2025', status:'active', emoji:'👩', color:'#a855f7' },
+  { id:3, name:'Younes Belkacem', email:'younes@email.com', role:'User', date:'Mar 2025', status:'pending', emoji:'👨', color:'#22c55e' },
+  { id:4, name:'Ines Tabti', email:'ines@email.com', role:'User', date:'Mar 2025', status:'inactive', emoji:'👩', color:'#f59e0b' },
+];
+let editingUserId = null;
+
+function renderUsers(list = users) {
+  document.getElementById('userCount').textContent = `(${list.length})`;
+  document.getElementById('usersTable').innerHTML = list.map(u => `
+    <tr>
+      <td>
+        <div class="user-cell">
+          <div class="mini-avatar" style="background:${u.color}20;color:${u.color}">${u.name[0]}</div>
+          <div>
+            <div class="user-cell-name">${u.name}</div>
+            <div class="user-cell-email">${u.email}</div>
+          </div>
+        </div>
+      </td>
+      <td><span style="color:var(--gray);font-size:13px">${u.role}</span></td>
+      <td style="color:var(--gray);font-size:13px">${u.date}</td>
+      <td>
+        <span class="status-badge ${u.status==='active'?'status-active':u.status==='pending'?'status-pending':'status-inactive'}">
+          ${u.status==='active'?'Actif':u.status==='pending'?'En attente':'Inactif'}
+        </span>
+      </td>
+      <td>
+        <div class="action-btns">
+          <button class="action-btn" onclick="editUser(${u.id})">✏️ Éditer</button>
+          <button class="action-btn danger" onclick="deleteUser(${u.id})">🗑 Suppr.</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterUsers(q) {
+  const filtered = users.filter(u =>
+    u.name.toLowerCase().includes(q.toLowerCase()) ||
+    u.email.toLowerCase().includes(q.toLowerCase())
+  );
+  renderUsers(filtered);
+}
+
+function deleteUser(id) {
+  users = users.filter(u => u.id !== id);
+  renderUsers();
+  showNotif('Utilisateur supprimé', 'var(--red)');
+}
+
+function editUser(id) {
+  openModal(id);
+}
+
+function addUser() {
+  const fn = document.getElementById('newFirstName').value;
+  const ln = document.getElementById('newLastName').value;
+  const email = document.getElementById('newEmail').value;
+  const role = document.getElementById('newRole').value;
+  if (!fn || !email) { showNotif('Remplissez les champs requis', 'var(--red)'); return; }
+  if (editingUserId) {
+    users = users.map(u => u.id === editingUserId ? {
+      ...u,
+      name: `${fn} ${ln}`.trim(),
+      email,
+      role: role.charAt(0).toUpperCase() + role.slice(1)
+    } : u);
+    renderUsers();
+    document.getElementById('modalOverlay').classList.remove('open');
+    showNotif('Utilisateur modifié', 'var(--green)');
+    editingUserId = null;
+    resetModal();
+    return;
+  }
+  const colors = ['#4f8ef7','#a855f7','#22c55e','#f59e0b','#ef4444'];
+  users.push({
+    id: Date.now(), name: `${fn} ${ln}`,
+    email, role: role.charAt(0).toUpperCase() + role.slice(1),
+    date: 'Mar 2025', status: 'active',
+    color: colors[Math.floor(Math.random() * colors.length)]
+  });
+  renderUsers();
+  document.getElementById('modalOverlay').classList.remove('open');
+  showNotif(`${fn} ${ln} ajouté(e) !`, 'var(--green)');
+  ['newFirstName','newLastName','newEmail'].forEach(id => document.getElementById(id).value = '');
+}
+
+function openModal(id = null) {
+  editingUserId = id;
+  if (id) {
+    const user = users.find(u => u.id === id);
+    const parts = user.name.split(' ');
+    document.getElementById('modalTitle').textContent = '✏️ Modifier utilisateur';
+    document.getElementById('modalSubmit').textContent = 'Enregistrer';
+    document.getElementById('newFirstName').value = parts[0] || '';
+    document.getElementById('newLastName').value = parts.slice(1).join(' ');
+    document.getElementById('newEmail').value = user.email;
+    document.getElementById('newRole').value = user.role.toLowerCase();
+  } else {
+    resetModal();
+  }
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    editingUserId = null;
+    resetModal();
+  }
+}
+
+function cancelModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  editingUserId = null;
+  resetModal();
+}
+
+function resetModal() {
+  document.getElementById('modalTitle').textContent = '➕ Nouvel utilisateur';
+  document.getElementById('modalSubmit').textContent = "Créer l'utilisateur";
+  ['newFirstName','newLastName','newEmail'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newRole').value = 'user';
+}
+
+// VIEWS
+function switchView(name, el) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  el.classList.add('active');
+  const titles = {
+    dashboard:'Dashboard',
+    users:'Utilisateurs',
+    orders:'Commandes',
+    stats:'Statistiques',
+    revenue:'Revenus',
+    settings:'Paramètres',
+    security:'Sécurité'
+  };
+  document.getElementById('topbarTitle').textContent = titles[name] || name;
+  if (name === 'users') renderUsers();
+}
+
+// CHARTS
+function buildBarChart(containerId, data, colors) {
+  const max = Math.max(...data.map(d => d.val));
+  document.getElementById(containerId).innerHTML = data.map((d, i) => `
+    <div class="bar-group">
+      <div class="bar-wrap">
+        <div class="bar" style="height:${(d.val/max)*100}%;background:${colors[i % colors.length]};min-height:4px"
+          title="${d.label}: ${d.val}"></div>
+      </div>
+      <div class="bar-label">${d.label}</div>
+    </div>
+  `).join('');
+}
+
+buildBarChart('barChart', [
+  {label:'Jan',val:32000},{label:'Fév',val:28000},{label:'Mar',val:38000},
+  {label:'Avr',val:31000},{label:'Mai',val:42000},{label:'Jun',val:39000},
+  {label:'Jul',val:48230},{label:'Aoû',val:35000},{label:'Sep',val:44000},
+  {label:'Oct',val:51000},{label:'Nov',val:47000},{label:'Déc',val:55000}
+], ['#4f8ef7','#3d7de8','#4f8ef7','#3d7de8','#4f8ef7','#3d7de8','#4f8ef7','#3d7de8','#4f8ef7','#3d7de8','#4f8ef7','#3d7de8']);
+
+buildBarChart('trafficChart', [
+  {label:'Lun',val:8400},{label:'Mar',val:12000},{label:'Mer',val:9800},
+  {label:'Jeu',val:14200},{label:'Ven',val:16800},{label:'Sam',val:11200},{label:'Dim',val:7600}
+], ['#22c55e','#22c55e','#22c55e','#22c55e','#22c55e','#22c55e','#22c55e']);
+
+buildBarChart('revenueChart', [
+  {label:'S1',val:18400},{label:'S2',val:21800},{label:'S3',val:24600},
+  {label:'S4',val:30100},{label:'S5',val:28400},{label:'S6',val:36420}
+], ['#4f8ef7','#22c55e','#4f8ef7','#22c55e','#4f8ef7','#22c55e']);
+
+// NOTIF
+function showNotif(msg, color) {
+  const n = document.getElementById('notif');
+  const d = document.getElementById('notifDot');
+  document.getElementById('notifMsg').textContent = msg;
+  d.style.background = color;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+renderUsers();
+</script>
+</body>
+</html>
+

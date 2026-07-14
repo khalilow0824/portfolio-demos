@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadKit - Formulaire & QR Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #151515;
+    --muted: #6f6a62;
+    --panel: #ffffff;
+    --line: #e7e1d8;
+    --green: #0f9f6e;
+    --blue: #2563eb;
+    --orange: #f97316;
+    --dark: #191816;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Inter", Arial, sans-serif;
+    background:
+      linear-gradient(rgba(21,21,21,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(21,21,21,0.035) 1px, transparent 1px),
+      var(--bg);
+    background-size: 44px 44px;
+    color: var(--ink);
+  }
+
+  button, input, textarea, select { font: inherit; }
+
+  nav {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 44px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(251,250,247,0.86);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .brand {
+    font-weight: 900;
+    font-size: 20px;
+  }
+
+  .brand span {
+    color: var(--green);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 18px;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 74px 44px 40px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 36px;
+    align-items: center;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 0.95;
+    letter-spacing: 0;
+    max-width: 720px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+    margin-top: 22px;
+    max-width: 580px;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .tag {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .workspace {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(21,21,21,0.12);
+    overflow: hidden;
+  }
+
+  .workspace-top {
+    height: 48px;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .dot:nth-child(2) { background: #facc15; }
+  .dot:nth-child(3) { background: #22c55e; }
+
+  .workspace-body {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 20px;
+  }
+
+  .mini-form,
+  .qr-card,
+  .lead-row,
+  .preview-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .mini-form {
+    padding: 18px;
+  }
+
+  .mini-form h2,
+  .qr-card h2,
+  .preview-card h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  textarea.field {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 11px 14px;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--green);
+    color: white;
+  }
+
+  .btn.secondary {
+    background: var(--dark);
+  }
+
+  .qr-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .qr {
+    width: 172px;
+    aspect-ratio: 1;
+    border: 10px solid white;
+    background:
+      linear-gradient(90deg, #111 10px, transparent 10px 20px, #111 20px 30px, transparent 30px 40px, #111 40px 50px, transparent 50px 60px, #111 60px 70px, transparent 70px 80px, #111 80px 90px, transparent 90px),
+      linear-gradient(#111 10px, transparent 10px 20px, #111 20px 30px, transparent 30px 40px, #111 40px 50px, transparent 50px 60px, #111 60px 70px, transparent 70px 80px, #111 80px 90px, transparent 90px);
+    background-size: 90px 90px;
+    image-rendering: pixelated;
+    position: relative;
+    margin: 10px 0 16px;
+    box-shadow: inset 0 0 0 4px #111;
+  }
+
+  .qr::before,
+  .qr::after {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    background: white;
+    border: 10px solid #111;
+    box-shadow: inset 0 0 0 8px white, inset 0 0 0 16px #111;
+  }
+
+  .qr::before { top: 10px; left: 10px; }
+  .qr::after { right: 10px; bottom: 10px; }
+
+  .qr-caption {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .sections {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 22px 44px 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .preview-card {
+    padding: 22px;
+  }
+
+  .lead-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .lead-row {
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lead-row strong {
+    display: block;
+  }
+
+  .lead-row span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .status {
+    border-radius: 999px;
+    padding: 7px 10px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .workflow {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .workflow div {
+    padding: 15px;
+    border-radius: 14px;
+    background: #f8f5ef;
+    border: 1px solid var(--line);
+    font-weight: 800;
+  }
+
+  .toast {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: var(--dark);
+    color: white;
+    border-radius: 12px;
+    padding: 13px 16px;
+    box-shadow: 0 20px 40px rgba(21,21,21,0.18);
+    opacity: 0;
+    transform: translateY(90px);
+    transition: 0.25s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 980px) {
+    .hero,
+    .workspace-body,
+    .sections {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 18px; }
+    .nav-links { display: none; }
+    .hero, .sections { padding-left: 18px; padding-right: 18px; }
+    h1 { font-size: clamp(34px, 11vw, 52px); }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">Lead<span>Kit</span></div>
+  <div class="nav-links">
+    <a href="#formulaire">Formulaire</a>
+    <a href="#qr">QR code</a>
+    <a href="#leads">Leads</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Formulaires, QR code et capture de demandes client.</h1>
+    <p>Une démo pour montrer les petits modules très utiles aux commerces: formulaire de devis, lien WhatsApp, QR code menu/contact et tableau de demandes reçues.</p>
+    <div class="hero-tags">
+      <span class="tag">Formulaire</span>
+      <span class="tag">QR code</span>
+      <span class="tag">WhatsApp</span>
+      <span class="tag">Maintenance</span>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="workspace-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="workspace-body">
+      <form class="mini-form" id="leadForm" onsubmit="submitLead(event)">
+        <h2 id="formulaire">Demande de devis</h2>
+        <input class="field" id="name" placeholder="Nom du client" required>
+        <input class="field" id="phone" placeholder="Téléphone / WhatsApp" required>
+        <select class="field" id="service">
+          <option>Site vitrine</option>
+          <option>Boutique en ligne</option>
+          <option>Dashboard admin</option>
+          <option>QR code / formulaire</option>
+        </select>
+        <textarea class="field" id="message" placeholder="Décrire le besoin..." required></textarea>
+        <button class="btn" type="submit">Envoyer la demande</button>
+      </form>
+
+      <div class="qr-card" id="qr">
+        <h2>QR code client</h2>
+        <div class="qr" aria-hidden="true"></div>
+        <p class="qr-caption" id="qrCaption">À imprimer sur une table, une carte visite, une affiche ou un menu.</p>
+        <button class="btn secondary" style="width:100%;margin-top:14px" onclick="prepareQR()">Préparer le QR</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sections">
+  <article class="preview-card" id="leads">
+    <h2>Demandes reçues</h2>
+    <div class="lead-list" id="leadList"></div>
+  </article>
+
+  <article class="preview-card">
+    <h2>Workflow proposé au client</h2>
+    <div class="workflow">
+      <div>1. Le client scanne le QR code</div>
+      <div>2. Il remplit le formulaire ou ouvre WhatsApp</div>
+      <div>3. La demande arrive dans un tableau simple</div>
+      <div>4. Le commerçant répond rapidement</div>
+    </div>
+  </article>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const leads = [
+  { name: "Restaurant Casbah", service: "QR code / formulaire", phone: "+213 555 21 09 11" },
+  { name: "Nour Boutique", service: "Boutique en ligne", phone: "+213 770 40 33 22" },
+  { name: "Cabinet Atlas", service: "Site vitrine", phone: "+213 660 13 88 44" }
+];
+
+function renderLeads() {
+  document.getElementById("leadList").innerHTML = leads.map(lead => `
+    <div class="lead-row">
+      <div>
+        <strong>${lead.name}</strong>
+        <span>${lead.service} · ${lead.phone}</span>
+      </div>
+      <span class="status">Nouveau</span>
+    </div>
+  `).join("");
+}
+
+function submitLead(event) {
+  event.preventDefault();
+  leads.unshift({
+    name: document.getElementById("name").value,
+    service: document.getElementById("service").value,
+    phone: document.getElementById("phone").value
+  });
+  event.target.reset();
+  renderLeads();
+  showToast("Demande ajoutée au tableau");
+}
+
+function prepareQR() {
+  const link = "https://demo.local/menu-contact";
+  document.getElementById("qrCaption").innerHTML = `Lien QR généré:<br><strong>${link}</strong>`;
+  leads.unshift({ name: "QR code préparé", service: "Lien menu/contact", phone: "Prêt à imprimer" });
+  renderLeads();
+  showToast("QR code prêt à partager");
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2300);
+}
+
+renderLeads();
+</script>
+</body>
+</html>
